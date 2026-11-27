@@ -1,0 +1,43 @@
+# OneBot v11 Framework 配置示例
+# 复制为 config.yaml 后按需修改；所有凭据建议改用环境变量注入，勿写入明文。
+
+host: "0.0.0.0"
+port: 3000
+log_level: "INFO"
+data_dir: "data"
+webui_enabled: true
+
+onebot:
+  # 访问令牌：生产环境请用 ONEBOT_ONEBOT__ACCESS_TOKEN 覆盖
+  access_token: ""
+  heartbeat_interval: 5000
+  http_post_urls: []
+  # 反向 WebSocket（框架作为客户端主动连接业务端），可配置多个
+  ws_reverse_urls: []
+  # 示例：
+  # ws_reverse_urls:
+  #   - "ws://my-bot-app:8080/ws/"
+
+adapter:
+  default: "mock"
+  # 官方 Bot 凭据：请用环境变量 ONEBOT_ADAPTER__OFFICIAL_APP_ID /
+  # ONEBOT_ADAPTER__OFFICIAL_APP_SECRET 注入，切勿写明文
+  official_app_id: ""
+  official_app_secret: ""
+  ntqq_bot_qq: ""
+
+accounts:
+  - account_id: "primary"
+    enabled: true
+    role: "active"        # active 主用 / standby 热备
+    adapter: "mock"       # mock / official_bot / ntqq（后两者为骨架/预留）
+    priority: 100         # 数值越小越优先成为主用
+    qq: ""                # 占位，真实 QQ 号请用环境变量或外部密钥管理注入
+
+  # 多账号热备示例：
+  # - account_id: "backup"
+  #   enabled: true
+  #   role: "standby"
+  #   adapter: "mock"
+  #   priority: 200
+  #   qq: ""

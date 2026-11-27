@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  onebot:
+    build: .
+    image: onebot-v11-framework:latest
+    container_name: onebot-v11
+    restart: unless-stopped
+    ports:
+      - "${HOST_IP}:${ONEBOT_WEB_PORT}:3000"
+    env_file:
+      - .env
+    environment:
+      ONEBOT_HOST: 0.0.0.0
+      ONEBOT_PORT: "3000"
+      ONEBOT_CONFIG_FILE: config/config.yaml
+    volumes:
+      - "${APP_PATH}/data"
+      - "${APP_PATH}/config:/app/config:ro"
+    labels:
+      createdBy: "bt_apps"
+    networks:
+      - baota_net
+    deploy:
+      resources:
+        limits:
+          cpus: "${CPUS}"
+          memory: "${MEMORY_LIMIT}M"
+
+networks:
+  baota_net:
+    external: true
